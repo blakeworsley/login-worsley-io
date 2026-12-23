@@ -3,11 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0d1117" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0119" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f4fb" />
     <meta name="description" content="Sign in to worsley.io apps" />
     <meta name="robots" content="noindex" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>login.worsley.io</title>
+    <title>Sign in · worsley.io</title>
     <!--
       Theme bootstrap, applied before first paint so the hub doesn't flash the
       wrong mode. Kept inline rather than shared because a blocking request
@@ -17,7 +18,7 @@
     <script>
       (function () {
         try {
-          var FAMILIES = ['default','matrix','retro','modern','dracula','solarized','gruvbox','tokyo-night','cyber','high-contrast'];
+          var FAMILIES = ['cyber','ink','slate','verdant','ember','gruvbox','default','dracula','tokyo-night','matrix','retro','modern','solarized','high-contrast'];
           var LEGACY = {
             'default':['default','dark'], 'light':['default','light'],
             'matrix':['matrix','dark'], 'retro':['retro','dark'],
@@ -36,7 +37,7 @@
             var legacy = LEGACY[family] || LEGACY[localStorage.getItem('worsleyio-theme')];
             if (legacy) { family = legacy[0]; mode = legacy[1]; }
           }
-          if (FAMILIES.indexOf(family) < 0) family = 'default';
+          if (FAMILIES.indexOf(family) < 0) family = 'cyber';
           if (mode !== 'light' && mode !== 'dark') mode = 'system';
           var resolved = mode === 'system'
             ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
@@ -70,8 +71,8 @@
         }
       })(window.location);
     </script>
-    <script type="module" crossorigin src="/assets/index-_pYh4w21.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-JpfpKa-H.css">
+    <script type="module" crossorigin src="/assets/index-BN9JbwAx.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DUB3J9hY.css">
   </head>
   <body>
     <div id="root"></div>
